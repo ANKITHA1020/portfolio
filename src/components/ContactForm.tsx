@@ -5,17 +5,40 @@ import { motion } from 'framer-motion';
 
 export default function ContactForm() {
   const [status, setStatus] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
   async function handleSubmit(e: any) {
     e.preventDefault();
+    setIsSubmitting(true);
+    setStatus('');
+
     const body = JSON.stringify({
       name: e.target.name.value,
       email: e.target.email.value,
       message: e.target.message.value
     });
-    // const res = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body });
-    // if (res.ok) setStatus('Message sent — thank you!');
-    // else setStatus('Error sending message');
-    setStatus('Message sent — thank you!'); // Mock success
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body
+      });
+
+      const data = await res.json();
+
+      if (res.ok) {
+        setStatus('Message sent — thank you!');
+        e.target.reset();
+      } else {
+        setStatus(data.error || 'Error sending message. Please try again.');
+      }
+    } catch (error) {
+      console.error('Submission error:', error);
+      setStatus('Failed to connect to the server. Please check your internet connection.');
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -47,14 +70,7 @@ export default function ContactForm() {
                   ankithaa1020@gmail.com
                 </a>
               </div>
-              <div className="flex items-center gap-4 group">
-                <div className="w-10 h-10 rounded-full bg-neon-teal/10 flex items-center justify-center text-neon-teal border border-neon-teal/30 group-hover:shadow-neon transition-all">
-                  📞
-                </div>
-                <a href="tel:+916366682015" className="hover:text-neon-teal transition-colors">
-                  +91 6366682015
-                </a>
-              </div>
+
               <div className="flex items-center gap-4 group">
                 <div className="w-10 h-10 rounded-full bg-neon-teal/10 flex items-center justify-center text-neon-teal border border-neon-teal/30 group-hover:shadow-neon transition-all">
                   📍
@@ -106,7 +122,7 @@ export default function ContactForm() {
                 type="submit"
                 className="w-full py-4 bg-neon-teal text-dark-bg font-bold uppercase tracking-widest hover:bg-neon-cyan transition-all duration-300 shadow-[0_0_20px_rgba(0,242,234,0.3)] hover:shadow-[0_0_30px_rgba(0,242,234,0.5)] rounded"
               >
-                Send Message
+                {isSubmitting ? 'Sending...' : 'Send Message'}
               </button>
               {status && <p className="text-center text-sm font-mono text-neon-teal mt-4 animate-pulse">{status}</p>}
             </div>
