@@ -12,18 +12,18 @@ export default function ProjectsGrid() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6 border-b border-neon-teal/20 pb-8"
+          className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6 border-b border-primary/20 pb-8"
         >
           <div>
-            <span className="text-neon-teal font-mono text-sm tracking-widest uppercase mb-2 block">Selected Work</span>
+            <span className="text-primary font-mono text-sm tracking-widest uppercase mb-2 block">Selected Work</span>
             <h2 className="font-serif text-5xl md:text-6xl text-text-main">
               Featured <br />
-              <span className="italic text-neon-cyan text-glow">Projects</span>
+              <span className="italic text-secondary text-glow">Projects</span>
             </h2>
           </div>
 
           <div className="text-right">
-            <div className="text-neon-teal font-mono text-4xl font-bold">
+            <div className="text-primary font-mono text-4xl font-bold">
               {projects.length < 10 ? `0${projects.length}` : projects.length}
             </div>
             <div className="text-text-muted text-sm uppercase tracking-wider">

@@ -1,14 +1,21 @@
 module.exports = {
     content: ["./src/**/*.{js,ts,jsx,tsx}", "./pages/**/*.{js,ts,jsx,tsx}"],
+    darkMode: 'class',
     theme: {
         extend: {
             colors: {
-                'neon-teal': '#00F2EA',
-                'neon-cyan': '#00C4C7',
-                'dark-bg': '#020204',
-                'glass-black': 'rgba(2, 2, 4, 0.7)',
-                'text-main': '#E5E5E5',
-                'text-muted': '#BBBBBB',
+                'primary': 'var(--color-primary)',
+                'secondary': 'var(--color-secondary)',
+                'accent': 'var(--color-accent)',
+                'dark-bg': 'var(--color-bg)',
+                'card-bg': 'var(--color-card-bg)',
+                'glass-bg': 'var(--color-glass-bg)',
+                'text-main': 'var(--color-text-main)',
+                'text-muted': 'var(--color-text-muted)',
+                // Legacy mappings
+                'neon-teal': 'var(--color-primary)',
+                'neon-cyan': 'var(--color-secondary)',
+                'neon-pink': 'var(--color-accent)',
             },
             fontFamily: {
                 sans: ['var(--font-geist-sans)', 'sans-serif'],

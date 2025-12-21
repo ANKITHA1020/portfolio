@@ -3,23 +3,43 @@
 @tailwind utilities;
 
 :root {
-  --foreground-rgb: 229, 229, 229;
-  --background-start-rgb: 2, 2, 4;
-  --background-end-rgb: 2, 2, 4;
+  /* Light Theme - Clean Silver & White */
+  --color-bg: #ffffff;
+  --color-card-bg: #f8fafc;
+  --color-primary: #334155; /* Slate 700 */
+  --color-secondary: #94a3b8; /* Slate 400 */
+  --color-accent: #0f172a; /* Slate 900 */
+  --color-text-main: #020617; /* Slate 950 */
+  --color-text-muted: #64748B; /* Slate 500 */
+  --color-glass-bg: rgba(255, 255, 255, 0.9);
+  --foreground-rgb: 2, 6, 23;
+  --background-start-rgb: 255, 255, 255;
+  --background-end-rgb: 255, 255, 255;
+}
+
+.dark {
+  /* Dark Theme - Premium Black & Silver Gradient */
+  --color-bg: #000000; /* True Black */
+  --color-card-bg: #0a0a0a; /* Obsidian */
+  --color-primary: #e2e8f0; /* Platinum Silver */
+  --color-secondary: #64748b; /* Steel Grey */
+  --color-accent: #f8fafc; /* Bright White Silver */
+  --color-text-main: #ffffff; /* Pure White */
+  --color-text-muted: #a1a1aa; /* Zinc 400 */
+  --color-glass-bg: rgba(0, 0, 0, 0.8);
+  --foreground-rgb: 255, 255, 255;
+  --background-start-rgb: 0, 0, 0;
+  --background-end-rgb: 0, 0, 0;
 }
 
 body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
+  color: var(--color-text-main);
+  background: var(--color-bg);
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 /* Custom Scrollbar */
@@ -28,36 +48,75 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #020204;
+  background: #020617;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #00C4C7;
+  background: #1E293B;
   border-radius: 4px;
+  border: 1px solid #334155;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #00F2EA;
-  box-shadow: 0 0 10px #00F2EA;
+  background: #94A3B8;
+  box-shadow: 0 0 10px rgba(148, 163, 184, 0.3);
 }
 
 ::selection {
-  background-color: #00F2EA;
-  color: #020204;
+  background-color: #E2E8F0;
+  color: #020617;
 }
 
 @layer utilities {
   .text-glow {
-    text-shadow: 0 0 10px rgba(0, 242, 234, 0.5);
+    text-shadow: 0 0 20px rgba(226, 232, 240, 0.3);
   }
   
   .box-glow {
-    box-shadow: 0 0 20px rgba(0, 242, 234, 0.1);
+    box-shadow: 0 0 20px rgba(226, 232, 240, 0.1);
   }
 
   .glass-panel {
-    background: rgba(2, 2, 4, 0.7);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(0, 242, 234, 0.1);
+    background: var(--color-glass-bg);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(226, 232, 240, 0.1);
+  }
+
+  .text-outline {
+    -webkit-text-stroke: 1px var(--color-primary);
+    color: transparent;
+  }
+
+  .animate-spin-slow {
+    animation: spin 15s linear infinite;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 200% center; }
+    100% { background-position: -200% center; }
+  }
+
+  .animate-shimmer {
+    background: linear-gradient(
+      to right,
+      var(--color-primary) 20%,
+      var(--color-accent) 40%,
+      var(--color-accent) 60%,
+      var(--color-primary) 80%
+    );
+    background-size: 200% auto;
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: shimmer 3s linear infinite;
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
   }
 }

@@ -2,8 +2,8 @@ export const education = [
     {
         degree: "MASTER OF COMPUTER APPLICATIONS",
         institution: "BANGALORE UNIVERSITY",
-        year: "2024 - 2026",
-        description: "(PURSUING)",
+        year: "2023 - 2025",
+        description: "(Expecting Result)",
         achievements: [],
         icon: "GraduationCap"
     },
@@ -11,7 +11,7 @@ export const education = [
         degree: "BACHELORE OF COMPUTER APPLICATIONS",
         institution: "Bangalore Institute of Management Studies",
         year: "2020 - 2023",
-        description: "CGPA - 8.8",
+        description: "CGPA - 8.6",
         achievements: [],
         icon: "BookOpen"
     },
